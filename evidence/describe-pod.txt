@@ -1,0 +1,120 @@
+Name:             k8s-lab-5f679d8fdb-kdgrf
+Namespace:        k8s-lab
+Priority:         0
+Service Account:  default
+Node:             k8s-lab-worker/172.19.0.4
+Start Time:       Wed, 18 Nov 2026 16:11:03 +0800
+Labels:           app=k8s-lab
+                  pod-template-hash=5f679d8fdb
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-11-18T12:49:04+08:00
+Status:           Running
+IP:               10.244.1.13
+IPs:
+  IP:           10.244.1.13
+Controlled By:  ReplicaSet/k8s-lab-5f679d8fdb
+Containers:
+  app:
+    Container ID:   containerd://a6cbbbaeecc6262f25aec8c8cd3814aef62e5ab03841a061de8c7adddf7ecc75
+    Image:          k8s-lab:1.0
+    Image ID:       docker.io/library/import-2026-11-18@sha256:291bec69962d86c93dc5011c063ec30ca4cfc0c2ccbf7ce2b53d1bf9464270c3
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 18 Nov 2026 16:11:03 +0800
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      250m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=0s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=5s timeout=1s period=5s #success=1 #failure=2
+    Startup:    http-get http://:8080/actuator/health/liveness delay=0s timeout=1s period=2s #success=1 #failure=30
+    Environment Variables from:
+      k8s-lab-config  ConfigMap  Optional: false
+    Environment:
+      DEMO_PASSWORD:          <set to the key 'DEMO_PASSWORD' in secret 'k8s-lab-secret'>  Optional: false
+      DEMO_STARTUP_DELAY_MS:  20000
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-blh9p (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-blh9p:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             k8s-lab-5f679d8fdb-vd86f
+Namespace:        k8s-lab
+Priority:         0
+Service Account:  default
+Node:             k8s-lab-worker2/172.19.0.3
+Start Time:       Wed, 18 Nov 2026 15:46:47 +0800
+Labels:           app=k8s-lab
+                  pod-template-hash=5f679d8fdb
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-11-18T12:49:04+08:00
+Status:           Running
+IP:               10.244.2.16
+IPs:
+  IP:           10.244.2.16
+Controlled By:  ReplicaSet/k8s-lab-5f679d8fdb
+Containers:
+  app:
+    Container ID:   containerd://ea31ab18390dd732591287198fc801e3e74bd0bf583ae7033737b5176d3e57e9
+    Image:          k8s-lab:1.0
+    Image ID:       docker.io/library/import-2026-11-18@sha256:291bec69962d86c93dc5011c063ec30ca4cfc0c2ccbf7ce2b53d1bf9464270c3
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 18 Nov 2026 15:46:47 +0800
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      250m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=0s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=5s timeout=1s period=5s #success=1 #failure=2
+    Startup:    http-get http://:8080/actuator/health/liveness delay=0s timeout=1s period=2s #success=1 #failure=30
+    Environment Variables from:
+      k8s-lab-config  ConfigMap  Optional: false
+    Environment:
+      DEMO_PASSWORD:          <set to the key 'DEMO_PASSWORD' in secret 'k8s-lab-secret'>  Optional: false
+      DEMO_STARTUP_DELAY_MS:  20000
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-rvcft (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-rvcft:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s

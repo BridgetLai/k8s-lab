@@ -1,0 +1,64 @@
+LAST SEEN   TYPE      REASON              OBJECT                          MESSAGE
+53m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled up replica set k8s-lab-65f8cd978d from 0 to 1
+53m         Normal    Scheduled           pod/k8s-lab-65f8cd978d-dldlq    Successfully assigned k8s-lab/k8s-lab-65f8cd978d-dldlq to k8s-lab-worker2
+53m         Normal    SuccessfulCreate    replicaset/k8s-lab-65f8cd978d   Created pod: k8s-lab-65f8cd978d-dldlq
+50m         Normal    Pulled              pod/k8s-lab-65f8cd978d-dldlq    Container image "k8s-lab:1.0" already present on machine and can be accessed by the pod
+50m         Warning   Failed              pod/k8s-lab-65f8cd978d-dldlq    Error: configmap "missing-config" not found
+50m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled down replica set k8s-lab-65f8cd978d from 1 to 0
+50m         Normal    SuccessfulDelete    replicaset/k8s-lab-65f8cd978d   Deleted pod: k8s-lab-65f8cd978d-dldlq
+40m         Normal    SuccessfulCreate    replicaset/k8s-lab-5fc8945946   Created pod: k8s-lab-5fc8945946-rcfbr
+40m         Normal    SuccessfulDelete    replicaset/k8s-lab-5fc8945946   Deleted pod: k8s-lab-5fc8945946-qzt2f
+40m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled down replica set k8s-lab-5f679d8fdb from 2 to 0
+40m         Normal    SuccessfulDelete    replicaset/k8s-lab-5f679d8fdb   Deleted pod: k8s-lab-5f679d8fdb-k6pmx
+40m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled up replica set k8s-lab-5fc8945946 from 0 to 2
+40m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled up replica set k8s-lab-5fc8945946 from 0 to 1
+40m         Normal    SuccessfulCreate    replicaset/k8s-lab-5fc8945946   Created pod: k8s-lab-5fc8945946-rj8r2
+40m         Normal    Killing             pod/k8s-lab-5f679d8fdb-k6pmx    Stopping container app
+40m         Normal    SuccessfulCreate    replicaset/k8s-lab-5fc8945946   Created pod: k8s-lab-5fc8945946-qzt2f
+40m         Normal    Scheduled           pod/k8s-lab-5fc8945946-rj8r2    Successfully assigned k8s-lab/k8s-lab-5fc8945946-rj8r2 to k8s-lab-worker
+40m         Normal    Killing             pod/k8s-lab-5f679d8fdb-8d7lg    Stopping container app
+40m         Normal    Pulled              pod/k8s-lab-5fc8945946-rcfbr    Container image "k8s-lab:1.0" already present on machine and can be accessed by the pod
+40m         Normal    Scheduled           pod/k8s-lab-5fc8945946-rcfbr    Successfully assigned k8s-lab/k8s-lab-5fc8945946-rcfbr to k8s-lab-worker2
+40m         Normal    Scheduled           pod/k8s-lab-5fc8945946-qzt2f    Successfully assigned k8s-lab/k8s-lab-5fc8945946-qzt2f to k8s-lab-worker2
+40m         Normal    SuccessfulDelete    replicaset/k8s-lab-5f679d8fdb   Deleted pod: k8s-lab-5f679d8fdb-8d7lg
+40m         Normal    Started             pod/k8s-lab-5fc8945946-rcfbr    Container started
+40m         Normal    Started             pod/k8s-lab-5fc8945946-rj8r2    Container started
+40m         Normal    Created             pod/k8s-lab-5fc8945946-rj8r2    Container created
+40m         Normal    Created             pod/k8s-lab-5fc8945946-rcfbr    Container created
+40m         Normal    Pulled              pod/k8s-lab-5fc8945946-rj8r2    Container image "k8s-lab:1.0" already present on machine and can be accessed by the pod
+40m         Warning   Unhealthy           pod/k8s-lab-5f679d8fdb-8d7lg    Readiness probe failed: HTTP probe failed with statuscode: 503
+40m         Warning   Unhealthy           pod/k8s-lab-5f679d8fdb-k6pmx    Readiness probe failed: Get "http://10.244.1.10:8080/actuator/health/readiness": dial tcp 10.244.1.10:8080: connect: connection refused
+39m         Warning   Unhealthy           pod/k8s-lab-5fc8945946-rcfbr    Startup probe failed: Get "http://10.244.2.15:8080/actuator/health/liveness": dial tcp 10.244.2.15:8080: connect: connection refused
+39m         Warning   Unhealthy           pod/k8s-lab-5fc8945946-rj8r2    Startup probe failed: Get "http://10.244.1.11:8080/actuator/health/liveness": dial tcp 10.244.1.11:8080: connect: connection refused
+39m         Warning   Unhealthy           pod/k8s-lab-5fc8945946-rcfbr    Startup probe failed: Get "http://10.244.2.15:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+39m         Warning   Unhealthy           pod/k8s-lab-5fc8945946-rj8r2    Startup probe failed: Get "http://10.244.1.11:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+30m         Normal    Scheduled           pod/k8s-lab-5f679d8fdb-vd86f    Successfully assigned k8s-lab/k8s-lab-5f679d8fdb-vd86f to k8s-lab-worker2
+30m         Normal    SuccessfulCreate    replicaset/k8s-lab-5f679d8fdb   Created pod: k8s-lab-5f679d8fdb-vd86f
+30m         Normal    Pulled              pod/k8s-lab-5f679d8fdb-vd86f    Container image "k8s-lab:1.0" already present on machine and can be accessed by the pod
+30m         Normal    Created             pod/k8s-lab-5f679d8fdb-vd86f    Container created
+30m         Normal    Started             pod/k8s-lab-5f679d8fdb-vd86f    Container started
+30m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled up replica set k8s-lab-5f679d8fdb from 0 to 1
+30m         Warning   Unhealthy           pod/k8s-lab-5fc8945946-rcfbr    Readiness probe failed: HTTP probe failed with statuscode: 404
+30m         Warning   Unhealthy           pod/k8s-lab-5fc8945946-rj8r2    Readiness probe failed: HTTP probe failed with statuscode: 404
+29m         Warning   Unhealthy           pod/k8s-lab-5f679d8fdb-vd86f    Startup probe failed: Get "http://10.244.2.16:8080/actuator/health/liveness": dial tcp 10.244.2.16:8080: connect: connection refused
+29m         Warning   Unhealthy           pod/k8s-lab-5f679d8fdb-vd86f    Startup probe failed: Get "http://10.244.2.16:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+29m         Normal    Scheduled           pod/k8s-lab-5f679d8fdb-hxtkx    Successfully assigned k8s-lab/k8s-lab-5f679d8fdb-hxtkx to k8s-lab-worker
+29m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled up replica set k8s-lab-5f679d8fdb from 1 to 2
+29m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled down replica set k8s-lab-5fc8945946 from 2 to 1
+29m         Normal    Killing             pod/k8s-lab-5fc8945946-rcfbr    Stopping container app
+29m         Normal    SuccessfulCreate    replicaset/k8s-lab-5f679d8fdb   Created pod: k8s-lab-5f679d8fdb-hxtkx
+29m         Normal    SuccessfulDelete    replicaset/k8s-lab-5fc8945946   Deleted pod: k8s-lab-5fc8945946-rcfbr
+29m         Normal    Pulled              pod/k8s-lab-5f679d8fdb-hxtkx    Container image "k8s-lab:1.0" already present on machine and can be accessed by the pod
+29m         Normal    Started             pod/k8s-lab-5f679d8fdb-hxtkx    Container started
+29m         Normal    Created             pod/k8s-lab-5f679d8fdb-hxtkx    Container created
+28m         Warning   Unhealthy           pod/k8s-lab-5f679d8fdb-hxtkx    Startup probe failed: Get "http://10.244.1.12:8080/actuator/health/liveness": dial tcp 10.244.1.12:8080: connect: connection refused
+28m         Normal    ScalingReplicaSet   deployment/k8s-lab              Scaled down replica set k8s-lab-5fc8945946 from 1 to 0
+28m         Normal    SuccessfulDelete    replicaset/k8s-lab-5fc8945946   Deleted pod: k8s-lab-5fc8945946-rj8r2
+28m         Normal    Killing             pod/k8s-lab-5fc8945946-rj8r2    Stopping container app
+6m3s        Normal    Started             pod/k8s-lab-5f679d8fdb-kdgrf    Container started
+6m3s        Normal    SuccessfulCreate    replicaset/k8s-lab-5f679d8fdb   Created pod: k8s-lab-5f679d8fdb-kdgrf
+6m3s        Normal    Killing             pod/k8s-lab-5f679d8fdb-hxtkx    Stopping container app
+6m3s        Normal    Scheduled           pod/k8s-lab-5f679d8fdb-kdgrf    Successfully assigned k8s-lab/k8s-lab-5f679d8fdb-kdgrf to k8s-lab-worker
+6m3s        Normal    Pulled              pod/k8s-lab-5f679d8fdb-kdgrf    Container image "k8s-lab:1.0" already present on machine and can be accessed by the pod
+6m3s        Normal    Created             pod/k8s-lab-5f679d8fdb-kdgrf    Container created
+5m25s       Warning   Unhealthy           pod/k8s-lab-5f679d8fdb-kdgrf    Startup probe failed: Get "http://10.244.1.13:8080/actuator/health/liveness": dial tcp 10.244.1.13:8080: connect: connection refused

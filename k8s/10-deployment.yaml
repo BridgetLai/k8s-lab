@@ -1,0 +1,67 @@
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: k8s-lab
+    namespace: k8s-lab
+  spec:
+    replicas: 2
+    strategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+    selector:
+      matchLabels:
+        app: k8s-lab
+    template:
+      metadata:
+        labels:
+          app: k8s-lab
+      spec:
+        containers:
+          - name: app
+            image: k8s-lab:1.0
+            imagePullPolicy: IfNotPresent
+            ports:
+              - containerPort: 8080
+            envFrom:
+              - configMapRef:
+                  name: k8s-lab-config
+            env:
+              - name: DEMO_PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: k8s-lab-secret
+                    key: DEMO_PASSWORD
+              - name: DEMO_STARTUP_DELAY_MS
+                value: "20000"
+            resources:
+              requests:
+                cpu: "250m"
+                memory: "256Mi"
+              limits:
+                cpu: "500m"
+                memory: "512Mi"
+            lifecycle:
+              preStop:
+                exec:
+                  command: ["sh","-c","sleep 5"]
+            startupProbe:
+              httpGet:
+                path: /actuator/health/liveness
+                port: 8080
+              periodSeconds: 2
+              failureThreshold: 30
+            livenessProbe:
+              httpGet:
+                path: /actuator/health/liveness
+                port: 8080
+              periodSeconds: 5
+              failureThreshold: 3
+            readinessProbe:
+              httpGet:
+                path: /actuator/health/readiness
+                port: 8080
+              initialDelaySeconds: 5
+              periodSeconds: 5
+              failureThreshold: 2
