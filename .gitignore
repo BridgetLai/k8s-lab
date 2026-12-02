@@ -1,5 +1,7 @@
 HELP.md
 target/
+# Unresolved Maven property leaked into a literal directory path
+${project.build.directory}/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
